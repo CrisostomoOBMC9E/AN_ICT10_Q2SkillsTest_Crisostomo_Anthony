@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>School Club Information</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #0a1f44;
+            color: white;
+            padding: 40px;
+            font-size: 18px;
+        }
+
+        .navbar {
+            background: linear-gradient(to right, #4da3ff, #1e3c72);
+            padding: 15px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+        select, button {
+            padding: 12px;
+            font-size: 18px;
+        }
+
+        .box {
+            background-color: #f4f6fb;
+            color: black;
+            padding: 30px;
+            margin-top: 25px;
+            border-radius: 10px;
+            max-width: 800px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    University of Crisostomo Eibarramendia |
+    <a href="index.html">Home</a>
+    <a href="grades.html">Grade Calculator</a>
+    <a href="clubs.html">Clubs</a>
+</div>
+
+<h1>School Club Information</h1>
+
+<label>Select a club:</label><br><br>
+
+<select id="clubSelect">
+    <option value="">-- Choose a Club --</option>
+    <option value="Math">Math Club</option>
+    <option value="Science">Science Club</option>
+    <option value="MusicArts">Music and Arts Club</option>
+    <option value="Robotics">Robotics Club</option>
+    <option value="Literature">Literature Club</option>
+    <option value="Sports">Sports Varsity Club</option>
+</select>
+
+<br><br>
+
+<button onclick="showClub()">Show Club Information</button>
+
+<div id="clubInfo" class="box"></div>
+
+<script>
+function showClub() {
+    var club = document.getElementById("clubSelect").value;
+    var info = document.getElementById("clubInfo");
+
+    if (club === "Math") {
+        info.innerHTML = `
+        <h3>Math Club</h3>
+        <b>Meeting Days:</b> Tuesday & Thursday<br>
+        <b>Venue:</b> Room 301<br>
+        <b>Grade Requirement:</b> 85 and above<br>
+        <b>Focus:</b> Competitions and problem-solving`;
+    }
+    else if (club === "Science") {
+        info.innerHTML = `
+        <h3>Science Club</h3>
+        <b>Meeting Days:</b> Friday<br>
+        <b>Venue:</b> Science Lab<br>
+        <b>Grade Requirement:</b> 83 and above<br>
+        <b>Focus:</b> Experiments and research`;
+    }
+    else if (club === "MusicArts") {
+        info.innerHTML = `
+        <h3>Music and Arts Club</h3>
+        <b>Meeting Days:</b> Monday<br>
+        <b>Venue:</b> Music Room<br>
+        <b>Grade Requirement:</b> None<br>
+        <b>Focus:</b> Creativity and performance`;
+    }
+    else if (club === "Robotics") {
+        info.innerHTML = `
+        <h3>Robotics Club</h3>
+        <b>Meeting Days:</b> Wednesday<br>
+        <b>Venue:</b> Computer Lab<br>
+        <b>Grade Requirement:</b> 88 and above<br>
+        <b>Focus:</b> Robotics and coding`;
+    }
+    else if (club === "Literature") {
+        info.innerHTML = `
+        <h3>Literature Club</h3>
+        <b>Meeting Days:</b> Thursday<br>
+        <b>Venue:</b> Library<br>
+        <b>Grade Requirement:</b> 80 and above<br>
+        <b>Focus:</b> Reading and writing`;
+    }
+    else if (club === "Sports") {
+        info.innerHTML = `
+        <h3>Sports Varsity Club</h3>
+        <b>Meeting Days:</b> Daily<br>
+        <b>Venue:</b> Gym / Field<br>
+        <b>Grade Requirement:</b> 75 and above<br>
+        <b>Focus:</b> Physical training`;
+    }
+    else {
+        info.innerHTML = "Please select a club.";
+    }
+}
+</script>
+
+</body>
+</html>
